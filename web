@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro PC Builder - Canada</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .category { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        select { width: 100%; padding: 10px; margin-top: 5px; }
+        .surge-warning { color: #d9534f; font-weight: bold; font-size: 0.9em; display: none; }
+        .total-box { font-size: 1.5em; font-weight: bold; color: #2c3e50; text-align: right; }
+        .links { margin-top: 20px; padding-top: 10px; border-top: 2px solid #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇨🇦 Pro PC Builder</h1>
+    
+    <div id="builder">
+        <!-- RAM -->
+        <div class="category">
+            <label>Select RAM (Volatility High):</label>
+            <select id="ram" onchange="updateBuild()">
+                <option value="0" data-base="0">-- Choose RAM --</option>
+                <option value="64.99" data-base="50">Corsair Vengeance 16GB ($64.99)</option>
+                <option value="119.99" data-base="90">Kingston FURY 32GB ($119.99)</option>
+            </select>
+            <div id="ram-surge" class="surge-warning">⚠️ Price Surge Detected! Prices are higher than usual.</div>
+        </div>
+
+        <!-- SSD -->
+        <div class="category">
+            <label>Select Storage (SSD):</label>
+            <select id="ssd" onchange="updateBuild()">
+                <option value="0" data-base="0">-- Choose SSD --</option>
+                <option value="134.99" data-base="110">Samsung 870 EVO 500GB ($134.99)</option>
+                <option value="259.99" data-base="180">Kingston NV3 1TB ($259.99)</option>
+            </select>
+            <div id="ssd-surge" class="surge-warning">⚠️ High Market Demand: Price Surge!</div>
+        </div>
+
+        <!-- FANS -->
+        <div class="category">
+            <label>Case Fans:</label>
+            <select id="fans" onchange="updateBuild()">
+                <option value="0">-- Choose Fans --</option>
+                <option value="19.99">Thermaltake 120mm ($19.99)</option>
+                <option value="24.99">Corsair RS120 ARGB ($24.99)</option>
+            </select>
+        </div>
+
+        <!-- PERIPHERALS -->
+        <div class="category">
+            <label>Peripherals:</label>
+            <select id="peripherals" onchange="updateBuild()">
+                <option value="0">-- Choose Bundle --</option>
+                <option value="32.88">Redragon S101 Combo ($32.88)</option>
+                <option value="49.99">Marvo 4-in-1 Kit ($49.99)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="total-box">
+        Total: $<span id="total-price">0.00</span>
+    </div>
+
+    <div class="links">
+        <p>Get this code on <strong><a href="https://github.com" target="_blank">GitHub</a></strong></p>
+        <p>Live Version: <a href="#">your-github-link-here.io</a></p>
+    </div>
+</div>
+
+<script>
+    function updateBuild() {
+        const categories = ['ram', 'ssd', 'fans', 'peripherals'];
+        let total = 0;
+
+        categories.forEach(cat => {
+            const el = document.getElementById(cat);
+            const price = parseFloat(el.value);
+            const basePrice = parseFloat(el.options[el.selectedIndex].getAttribute('data-base')) || 0;
+            
+            total += price;
+
+            // Surge logic
+            const surgeEl = document.getElementById(cat + '-surge');
+            if (surgeEl) {
+                if (price > (basePrice * 1.15) && price > 0) {
+                    surgeEl.style.display = 'block';
+                } else {
+                    surgeEl.style.display = 'none';
+                }
+            }
+        });
+
+        document.getElementById('total-price').innerText = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
